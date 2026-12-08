@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://laukart-it.de/sitemap.xml

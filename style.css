@@ -119,5 +119,4 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: 
 @media (max-width: 48rem) { .about-teaser { grid-template-columns: 1fr; } .about-teaser .portrait { max-width: 11rem; } }
 .text a { display: inline-flex; align-items: center; min-height: 44px; }
 
-nav a.tel-link { color: var(--teal-dark); }
 #faq .services h3, #ablauf .services h3 { font-size: 1.15rem; }

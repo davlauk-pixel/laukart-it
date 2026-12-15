@@ -31,7 +31,7 @@ header.site { background: #fff; border-bottom: 1px solid var(--line); }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; padding-block: .6rem; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; }
 .brand img { display: block; height: 2.5rem; width: auto; }
-nav a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 1.4rem; color: var(--navy); text-decoration: none; font-weight: 600; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-left: 1.4rem; color: var(--navy); text-decoration: none; font-weight: 600; }
 nav a:hover { text-decoration: underline; text-decoration-color: var(--teal-dark); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 
 .on-navy { background: var(--navy); color: #fff; }
@@ -50,6 +50,7 @@ nav a:hover { text-decoration: underline; text-decoration-color: var(--teal-dark
 }
 .btn:hover { background: #fff; border-color: #fff; color: var(--navy); }
 .btn:active { background: var(--navy-soft); border-color: var(--navy-soft); }
+.on-navy .btn, .on-navy .btn:hover, .on-navy .btn:active { color: var(--navy); }
 .actions .tel { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .on-light .btn, section .btn { background: var(--navy); border-color: var(--navy); color: #fff; }
 section .btn:hover { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }

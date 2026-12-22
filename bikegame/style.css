@@ -82,6 +82,15 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12p
 .bar s{width:16px;height:8px;border-radius:3px;background:#ffffff22}
 .bar s.on{background:#ff8a2a}
 
+.hold.holding{background:#ff8a2a!important;transition:background 1.2s}
+.count{font-size:22px;font-weight:900;color:#5cf0a0;margin:10px 0}
+.lock #card,.parent #card{width:min(430px,100%)}
+.lock{background:rgba(11,16,34,.97)!important}
+.lock p{font-size:14px;margin-top:8px}
+.dots{font-size:24px;color:#ffe17a;margin:4px 0}
+.keys{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:6px}
+#card .keys button{padding:7px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 @media (max-height:420px){#card{padding:9px}nav{margin:6px 0}.level{padding:4px}.level b{font-size:17px}footer{margin-top:7px}
   #card footer button{padding:5px 10px;font-size:12px}}
 

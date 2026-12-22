@@ -1,6 +1,6 @@
 // Alle Töne und die Musik entstehen direkt im Browser (keine Audiodateien).
-let ctx, master, music, engine, engineGain, filter, noiseBuf, musicTimer, step = 0, next = 0, song = 0;
-export const audio = { on: true, musicOn: true };
+let ctx, master, music, engine, engineGain, beat, depth, filter, noiseBuf, musicTimer, step = 0, next = 0, song = 0;
+export const audio = { on: true, musicOn: true, motorOn: true };
 
 export function unlock() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
@@ -9,10 +9,15 @@ export function unlock() {
   ctx = new AC();
   master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
   music = ctx.createGain(); music.gain.value = 0.16; music.connect(master);
-  engine = ctx.createOscillator(); engine.type = 'sawtooth'; engine.frequency.value = 60;
-  filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 500;
+  // Motor: tiefes, weiches Blubbern (ein dumpfer Ton, der im Takt an- und abschwillt)
+  engine = ctx.createOscillator(); engine.type = 'triangle'; engine.frequency.value = 55;
+  filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 220;
   engineGain = ctx.createGain(); engineGain.gain.value = 0;
-  engine.connect(filter); filter.connect(engineGain); engineGain.connect(master); engine.start();
+  const thump = ctx.createGain(); thump.gain.value = 0.55;
+  beat = ctx.createOscillator(); beat.frequency.value = 9;
+  depth = ctx.createGain(); depth.gain.value = 0.45;
+  beat.connect(depth); depth.connect(thump.gain); beat.start();
+  engine.connect(filter); filter.connect(thump); thump.connect(engineGain); engineGain.connect(master); engine.start();
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
   const d = noiseBuf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -63,12 +68,14 @@ export function play(name) {
   }
 }
 
+// Nur beim Gasgeben hörbar, sonst still
 export function setEngine(rpm, throttle, on, pitch = 1) {
   if (!ctx) return;
   const t = ctx.currentTime;
-  engine.frequency.setTargetAtTime((48 + rpm * 120) * pitch, t, 0.04);
-  filter.frequency.setTargetAtTime(300 + rpm * 900 + throttle * 500, t, 0.05);
-  engineGain.gain.setTargetAtTime(on && audio.on ? 0.035 + throttle * 0.05 : 0, t, 0.05);
+  engine.frequency.setTargetAtTime((50 + rpm * 38) * pitch, t, 0.08);
+  beat.frequency.setTargetAtTime((8 + rpm * 13) * pitch, t, 0.1);
+  filter.frequency.setTargetAtTime(180 + rpm * 220, t, 0.1);
+  engineGain.gain.setTargetAtTime(on && throttle && audio.on && audio.motorOn ? 0.11 : 0, t, throttle ? 0.06 : 0.15);
 }
 
 // Eigene kleine Melodien je Welt: [Grundton, Tempo, Tonfolge (Halbtöne, null = Pause), Bass]

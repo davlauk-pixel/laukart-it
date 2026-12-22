@@ -1,6 +1,7 @@
 // 3D-Darstellung des laufenden Spiels.
 import * as THREE from '../vendor/three.module.min.js';
-import { U, mat, glow, mesh, rod, canvasTex, boxG, cylG, coneG, sphG, torG, capG, icoG, makeBikeBody, makeWheel, makeRider } from './models.js';
+import { U, mat, glow, mesh, rod, canvasTex, boxG, cylG, coneG, sphG, torG, capG, icoG, makeRider } from './models.js';
+import { makeBikeBody, makeWheel } from './bikes.js';
 import { THEMES, skyTexture, buildScenery, pine, palm, house, rng } from './scenery.js';
 import { groundY, spikeBottom, riseHeight, fireOn, fallPiece, SPIKE_H, FALL_H } from './levels.js';
 import { PPM } from './sim.js';
@@ -407,7 +408,7 @@ export class View {
     this.bikeG.add(makeBikeBody(look.bike));
     this.riderG = new THREE.Group();
     this.riderG.add(makeRider(look.helmet, look.outfit));
-    this.rearG = makeWheel(look.bike); this.frontG = makeWheel(look.bike);
+    this.rearG = makeWheel(look.bike); this.frontG = makeWheel(look.bike, true);
     this.scene.add(this.bikeG, this.riderG, this.rearG, this.frontG);
   }
 
@@ -419,6 +420,8 @@ export class View {
     place(this.riderG, bike.rider ?? bike.body);
     const beacon = this.bikeG.children[0].userData.beacon;
     if (beacon) beacon.visible = Math.sin(t * 14) > -0.2;
+    for (const [i, f] of (this.bikeG.children[0].userData.flames ?? []).entries())
+      f.scale.setScalar((S.controls.gas ? 1.15 : 0.55) + Math.sin(t * 37 + i * 2) * 0.18);
 
     const bx = bike.body.getPosition().x * PPM, by = bike.body.getPosition().y * PPM;
     const v = bike.body.getLinearVelocity(), vx = v.x * PPM, vy = v.y * PPM, speed = Math.hypot(vx, vy);

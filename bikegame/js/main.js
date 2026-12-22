@@ -3,7 +3,9 @@ import { WORLDS } from './worlds.js';
 import { buildLevel, groundY } from './levels.js';
 import { createSim, PPM } from './sim.js';
 import { View } from './view.js';
-import { U, makeBikeBody, makeWheel, makeRider } from './models.js';
+import { U, makeRider } from './models.js';
+import { makeBikeBody, makeWheel } from './bikes.js';
+import { createParent } from './parent.js';
 import * as THREE from '../vendor/three.module.min.js';
 import { audio, unlock, play, setEngine, setSong } from './audio.js';
 
@@ -34,10 +36,10 @@ const OUTFIT_LIST = [['classic', 'Klassik'], ['mx', 'Motocross-Trikot'], ['glitt
 
 // ---- Spielstand im Browser ----
 const KEY = 'bikegame-v1';
-const P = { coins: 0, stars: {}, best: {}, own: {}, bike: 'flitzer', helmet: 'standard', outfit: 'classic', last: 0, sound: true, music: true };
+const P = { coins: 0, stars: {}, best: {}, own: {}, bike: 'flitzer', helmet: 'standard', outfit: 'classic', last: 0, sound: true, music: true, motor: true };
 try { Object.assign(P, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
-audio.on = P.sound; audio.musicOn = P.music;
+audio.on = P.sound; audio.musicOn = P.music; audio.motorOn = P.motor;
 
 const FLAT = [];
 WORLDS.forEach((w, wi) => w.plans.forEach((_, i) => FLAT.push({ wi, i, id: `${w.prefix}-${i + 1}` })));
@@ -124,7 +126,7 @@ function finish(time, got) {
   view.burst(level.finishX * U, p.y * PPM * U + 1, 80, { color: [0xff6a1a, 0xffd23f, 0x2ee28a, 0x4fc3ff, 0xc86bff], size: 0.11, life: 2, g: -4 }, 3.5);
   const n = index;
   setTimeout(() => {
-    if (index !== n || sim.state !== 'finished') return;
+    if (index !== n || sim.state !== 'finished' || parent.busy()) return;
     show('result', `
       <h2>Geschafft!</h2>
       <div class="bigstars">${'<i class="on">★</i>'.repeat(got)}${'<i>★</i>'.repeat(3 - got)}</div>
@@ -169,7 +171,8 @@ function levelsMenu(w = worldTab ?? FLAT[index].wi) {
     <nav>${tabs}</nav>
     <div class="grid">${list}</div>
     <footer><button data-a="sound">Ton ${audio.on ? 'an' : 'aus'}</button><button data-a="music">Musik ${audio.musicOn ? 'an' : 'aus'}</button>
-      <button data-a="help">So geht's</button><button data-a="reset">Spielstand löschen</button></footer>`);
+      <button data-a="motor">Motor ${audio.motorOn ? 'an' : 'aus'}</button>
+      <button data-a="help">So geht's</button><button class="hold" data-hold>🔒 Eltern</button></footer>`);
   $('card').querySelector('.tab.sel')?.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 
@@ -178,13 +181,15 @@ function pause() {
   play('click');
   show('pause', `<h2>Pause</h2><div class="col">
     <button class="primary" data-a="resume">Weiter</button><button data-a="restart">Neu starten</button><button data-a="levels">Level wählen</button>
-    <button data-a="sound">Ton ${audio.on ? 'an' : 'aus'}</button><button data-a="music">Musik ${audio.musicOn ? 'an' : 'aus'}</button></div>`);
+    <button data-a="sound">Ton ${audio.on ? 'an' : 'aus'}</button><button data-a="music">Musik ${audio.musicOn ? 'an' : 'aus'}</button>
+    <button data-a="motor">Motor ${audio.motorOn ? 'an' : 'aus'}</button></div>`);
 }
 
 const help = () => show('pause', `<h2>So geht's</h2>
   <p><b>Gas</b> und <b>Bremse</b> rechts, <b>Kippen</b> links. In der Luft kippen = Salto, jeder Salto zieht 1 Sekunde ab.</p>
   <p>Am Computer: Pfeiltasten oder WASD, P = Pause, R = Neustart.</p>
   <p>Nicht auf dem Kopf landen. Stachelblöcke: vorher dosiert bremsen.</p>
+  <p>Eltern: In der Levelauswahl das Schloss gedrückt halten. Dort gibt es den Pausen-Wecker.</p>
   <p>Tipp fürs Handy: im Browser-Menü „Zum Home-Bildschirm“, dann läuft das Spiel wie eine App.</p>
   <button class="primary" data-a="levels">Alles klar</button>`);
 
@@ -216,10 +221,10 @@ function garage() {
   const canvas = $('preview'), r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 520 / 360, 0.1, 20), g = new THREE.Group();
   g.add(makeBikeBody(look.bike), makeRider(look.helmet, look.outfit));
-  for (const x of [-0.32, 0.34]) { const w = makeWheel(look.bike); w.position.set(x, -0.14, 0); g.add(w); }
+  for (const x of [-0.32, 0.34]) { const w = makeWheel(look.bike, x > 0); w.position.set(x, -0.14, 0); g.add(w); }
   const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(2, 3, 2);
   scene.add(g, new THREE.HemisphereLight(0xffffff, 0x333355, 1.8), sun);
-  cam.position.set(0, 0.5, 2.3); cam.lookAt(0, 0.12, 0);
+  cam.position.set(0, 0.5, 2.5); cam.lookAt(0, 0.13, 0);
   const spin = () => { g.rotation.y = Math.sin(performance.now() / 1600) * 1.1; r.render(scene, cam); preview.raf = requestAnimationFrame(spin); };
   preview = { r, raf: 0 };
   spin();
@@ -235,9 +240,10 @@ const ACTIONS = {
   sound: () => { P.sound = audio.on = !audio.on; save(); menu === 'levels' ? levelsMenu() : (menu = null, pause()); },
   music: () => { P.music = audio.musicOn = !audio.musicOn; save(); menu === 'levels' ? levelsMenu() : (menu = null, pause()); },
   help,
-  reset: () => show('pause', `<h2>Spielstand löschen?</h2><p>Alle Sterne, Münzen und Käufe in diesem Browser gehen verloren.</p>
-    <div class="row"><button data-a="levels">Abbrechen</button><button class="locked" data-a="resetYes">Ja, löschen</button></div>`),
-  resetYes: () => { Object.assign(P, { coins: 0, stars: {}, best: {}, own: {}, bike: 'flitzer', helmet: 'standard', outfit: 'classic', last: 0 }); save(); worldTab = 0; load(0); levelsMenu(); },
+  motor: () => { P.motor = audio.motorOn = !audio.motorOn; save(); menu === 'levels' ? levelsMenu() : (menu = null, pause()); },
+  pkey: v => parent.key(v),
+  p: v => parent.action(v),
+  pwipe: v => parent.wipe(v),
   garage: () => { tab = 0; pick = Math.max(0, BIKES.findIndex(b => b.id === P.bike)); garage(); },
   gtab: v => { tab = +v; pick = Math.max(0, LISTS[tab].findIndex(x => x.id === P[SEL[tab]])); garage(); },
   gstep: v => { pick = (pick + +v + LISTS[tab].length) % LISTS[tab].length; garage(); },
@@ -255,6 +261,24 @@ $('overlay').addEventListener('click', e => {
   if (!b || b.disabled) return;
   play('click');
   ACTIONS[b.dataset.a](b.dataset.v);
+});
+
+// ---- Pausen-Wecker ----
+function wipeSave(what) {
+  if (what !== 'coins') { P.stars = {}; P.best = {}; P.last = 0; }
+  if (what !== 'stars') P.coins = 0;
+  if (what === 'all') Object.assign(P, { own: {}, bike: 'flitzer', helmet: 'standard', outfit: 'classic' });
+  save(); worldTab = 0; load(P.last);
+}
+const parent = createParent({ show, leave: () => levelsMenu(), wipe: wipeSave, buzz });
+// Schloss 1,2 Sekunden gedrückt halten
+let holdTimer;
+$('overlay').addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-hold]');
+  if (b) { b.classList.add('holding'); holdTimer = setTimeout(() => parent.open(), 1200); }
+});
+for (const n of ['pointerup', 'pointercancel', 'pointerout']) $('overlay').addEventListener(n, e => {
+  clearTimeout(holdTimer); e.target.closest?.('[data-hold]')?.classList.remove('holding');
 });
 
 // ---- Steuerung ----
@@ -318,6 +342,7 @@ try {
   addEventListener('resize', () => view.resize());
   load(Math.min(P.last || 0, FLAT.length - 1));
   levelsMenu();
+  parent.start();
   requestAnimationFrame(frame);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 } catch (e) {

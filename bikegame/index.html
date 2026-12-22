@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Stuntflitzer 3D</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Stuntflitzer 3D: Motorrad-Stuntspiel mit 11 Welten und 124 Strecken.">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Flitzer 3D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div class="pill"><span id="time">0,0 s</span></div>
+  <div class="mid"><span id="levelName"></span><div class="track"><div id="progress"></div></div></div>
+  <div class="pill gold">● <span id="coins">0</span></div>
+  <button id="restartBtn" aria-label="Neu starten">↺</button>
+  <button id="pauseBtn" aria-label="Pause">❚❚</button>
+</div>
+<div id="flash"></div>
+<div id="toast"></div>
+<div id="hints" hidden>Halte <b>Gas</b> und los geht's!</div>
+
+<div id="pad">
+  <button data-c="back" class="lean l1" aria-label="Nach hinten kippen">↺<small>hinten</small></button>
+  <button data-c="forward" class="lean l2" aria-label="Nach vorne kippen">↻<small>vorne</small></button>
+  <button data-c="brake" class="brake" aria-label="Bremse">■<small>Bremse</small></button>
+  <button data-c="gas" class="gas" aria-label="Gas">▲<small>Gas</small></button>
+</div>
+
+<div id="overlay" hidden><div id="card"></div></div>
+<div id="rotate"><div>📱↻</div>Bitte das Handy quer halten</div>
+
+<script src="vendor/planck.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

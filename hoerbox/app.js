@@ -224,6 +224,7 @@ async function play(album, fromStart = false) {
   save();
   const run = ++playRun;
   owning = false;
+  sdk?.pause(); // das bisherige Hörspiel sofort anhalten
   P.current = album.id;
   store.set('current', album.id);
   if (fromStart || P.finished.has(album.id)) { store.del('p:' + album.id); setFinished(album.id, false); }
@@ -252,6 +253,7 @@ async function play(album, fromStart = false) {
       await api('/me/player/play?device_id=' + id, { method: 'PUT', body });
     }
     api('/me/player/repeat?state=off&device_id=' + id, { method: 'PUT' }).catch(() => {});
+    verify(run, album, id, body);
     setTimeout(() => { if (run === playRun && P.loading) { P.loading = false; render(); } }, 8000);
   } catch (e) {
     if (run !== playRun) return;
@@ -260,6 +262,35 @@ async function play(album, fromStart = false) {
     showSleep(true, e.message);
   }
   render();
+}
+
+/** Spielt wirklich das Angetippte? Sonst die Kapitel einzeln schicken, dann Bescheid sagen. */
+async function verify(run, album, id, body) {
+  const playsIt = async () => {
+    await sleep(4000);
+    if (run !== playRun || !sdk) return true; // inzwischen etwas anderes angetippt
+    const state = await sdk.getCurrentState();
+    const track = state?.track_window?.current_track;
+    return !!track && (track.album?.uri === uriOf(album) || state.context?.uri === uriOf(album) ||
+      P.tracks.some(t => t.uri === track.uri || t.uri === track.linked_from?.uri));
+  };
+  try {
+    if (await playsIt()) return;
+    if (P.tracks.length) {
+      switchingUntil = Date.now() + 6000;
+      const { context_uri, ...rest } = body;
+      await api('/me/player/play?device_id=' + id, { method: 'PUT', body: { ...rest, uris: P.tracks.slice(0, 100).map(t => t.uri) } });
+      if (await playsIt()) return;
+    }
+    throw new Error('Spotify startet dieses Hörspiel nicht.');
+  } catch (e) {
+    if (run !== playRun) return;
+    owning = false;
+    P.loading = false;
+    P.paused = true;
+    sdk?.pause();
+    showSleep(true, `${e.message} (${album.name})`);
+  }
 }
 
 function onState(state) {

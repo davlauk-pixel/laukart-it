@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hörbox">
+<meta name="theme-color" content="#FFDB8C">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Hörbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main>
+    <header>
+      <button id="back" class="round" aria-label="Zurück"></button>
+      <h1 id="title">Hörbox</h1>
+      <button id="lock" aria-label="Elternbereich (gedrückt halten)"><span></span></button>
+    </header>
+    <div id="banner" hidden></div>
+    <div id="scroll"><div id="grid"></div></div>
+  </main>
+  <section id="player" hidden>
+    <img id="pcover" alt="">
+    <div id="pname"></div>
+    <div id="bar"><i></i></div>
+    <div id="chapter"></div>
+    <div id="controls">
+      <button id="back15" class="round" aria-label="15 Sekunden zurück"></button>
+      <button id="prev" class="round" aria-label="Kapitel zurück"></button>
+      <button id="toggle" class="round" aria-label="Abspielen oder Pause"></button>
+      <button id="next" class="round" aria-label="Kapitel vor"></button>
+    </div>
+  </section>
+</div>
+
+<div id="sleep" class="overlay" hidden>
+  <div class="moon">🌙</div>
+  <h2>Die Musik schläft gerade.</h2>
+  <p>Frag Mama oder Papa</p>
+  <button id="wake" class="big">Nochmal versuchen</button>
+  <button id="dismiss" class="link">Zurück zu den Bildern</button>
+  <small id="sleeperror"></small>
+</div>
+
+<div id="parents" class="overlay sheet" hidden>
+  <div class="card">
+    <div id="pinbox">
+      <h2>Eltern-PIN</h2>
+      <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+      <p id="pinwrong" class="error" hidden>Falsche PIN</p>
+    </div>
+    <div id="settings" hidden>
+      <h2>Spotify</h2>
+      <p id="loginstate"></p>
+      <button id="login"></button>
+      <button id="logout" class="secondary">Auf diesem Gerät abmelden</button>
+      <p id="perror" class="error"></p>
+      <h2>Hörspiele</h2>
+      <p id="stats"></p>
+      <button id="sync">Jetzt aktualisieren</button>
+      <h2>Wiedergabe</h2>
+      <button id="restart" class="secondary">Aktuelles von vorne</button>
+      <button id="reset" class="secondary">Alle Häkchen entfernen</button>
+      <h2>Neue PIN</h2>
+      <input id="newpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+      <button id="savepin">PIN speichern</button>
+      <h2>Kindersperre</h2>
+      <p>Am iPhone „Geführter Zugriff“ benutzen (Einstellungen → Bedienungshilfen).</p>
+    </div>
+    <button id="close" class="link">Schließen</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Galaxy Kids",
+  "artistIDs": [
+   "17MFWK8SGp07BrxCNeTvOc"
+  ]
+ },
+ {
+  "name": "Club der Helden",
+  "artistIDs": [
+   "7u3XJvME8qnvsNB9rmZtDx"
+  ]
+ },
+ {
+  "name": "Die 4 vom See",
+  "artistIDs": [
+   "5fQJhsq5KZtEREAzTzFl74"
+  ]
+ },
+ {
+  "name": "Leonie",
+  "artistIDs": [
+   "1yx0QEodsLGlyt2H3Cq0zV"
+  ]
+ },
+ {
+  "name": "Emmi",
+  "artistIDs": [
+   "5Mfu5smf7qXJZyUw9QzWXw"
+  ]
+ },
+ {
+  "name": "Emmi & Einschwein",
+  "artistIDs": [
+   "5VD3ocnEdpMcchRSZMHSgA"
+  ]
+ },
+ {
+  "name": "Die drei ??? Kids",
+  "artistIDs": [
+   "0vLsqW05dyLvjuKKftAEGA"
+  ]
+ },
+ {
+  "name": "TKKG Junior",
+  "artistIDs": [
+   "1ZFGYimyLnfKewOL84ABEp"
+  ]
+ },
+ {
+  "name": "Fünf Freunde Junior",
+  "artistIDs": [
+   "4olmFseR6mODuZ27j4VPAm"
+  ]
+ },
+ {
+  "name": "Schlunz",
+  "artistIDs": [
+   "5GVHWCiHDGUGqsVxfgbzy8",
+   "3YFyfFLxBCrSFfv6yADwEk"
+  ],
+  "titleMustContain": "Schlunz"
+ },
+ {
+  "name": "Flo",
+  "artistIDs": [
+   "25rDpSWqNzNYzvfDwSZtCq"
+  ]
+ },
+ {
+  "name": "Ulfie",
+  "artistIDs": [
+   "6Qg9APGqYjTRHW3aSN7zZH"
+  ]
+ },
+ {
+  "name": "Die Kinder vom Sonnenscheinhof",
+  "artistIDs": [
+   "7JOf8o4ujxnLVdk0R7j1MP"
+  ]
+ },
+ {
+  "name": "Wildwest-Abenteuer",
+  "artistIDs": [
+   "7zBztOcIlNeMt4H8YwwpKq"
+  ]
+ },
+ {
+  "name": "5 Geschwister",
+  "artistIDs": [
+   "6k51vTPqkkOG4SpZwtZS1s",
+   "0rHGaNnaOuz9bYZj9WDrPy"
+  ]
+ },
+ {
+  "name": "Abenteuer zwischen Himmel und Erde",
+  "artistIDs": [
+   "4JQHkBbwTmsbnVUsETbaDa"
+  ]
+ },
+ {
+  "name": "Die 3 vom Ast",
+  "artistIDs": [
+   "4T9esPgd97tDhSzU61MWeN"
+  ]
+ },
+ {
+  "name": "Die Bolzplatzhelden",
+  "artistIDs": [
+   "1G5OuvIEp16p9utCC7rXxc"
+  ]
+ },
+ {
+  "name": "Maike",
+  "artistIDs": [
+   "71LatVCKen95w6pPUL3qnV"
+  ]
+ },
+ {
+  "name": "Snorri",
+  "artistIDs": [
+   "2abMHa7hTqVfaWnEvkpGmU"
+  ]
+ },
+ {
+  "name": "Madame Freudenreich",
+  "artistIDs": [
+   "05oMmJQta20dUGkqMq1oid"
+  ]
+ },
+ {
+  "name": "Arthur und die Minimoys",
+  "artistIDs": [
+   "32w9Ol2YzRNGSDyjAFi6NR"
+  ]
+ },
+ {
+  "name": "Die fliegende Schule der Abenteurer",
+  "artistIDs": [
+   "29YKw8uVTHO4CApRoB72ag"
+  ]
+ },
+ {
+  "name": "Grand Prix of Europe",
+  "artistIDs": [
+   "6syy5bU4UYihIr09ByWuTg"
+  ]
+ },
+ {
+  "name": "Leo Lausemaus",
+  "artistIDs": [
+   "6b9DQDp0xKeYM2vdK9pAE6"
+  ]
+ },
+ {
+  "name": "Unicorn Academy",
+  "artistIDs": [
+   "7BS3cFmdYB4kYDKXIzwKEc"
+  ],
+  "titleMustContain": "Folge"
+ },
+ {
+  "name": "Die Fuchsbande",
+  "artistIDs": [
+   "325gkGGHH2WrswRh3qC3e9"
+  ],
+  "titleMustNotContain": [
+   "Box"
+  ]
+ },
+ {
+  "name": "Feuerwehrmann Sam",
+  "artistIDs": [
+   "4qhaHyCtCaFugTqT9LzuKp",
+   "5c7S3cPyLaNNXwvFPXR50Y"
+  ],
+  "titleMustNotContain": [
+   "Folge",
+   "Titellied"
+  ]
+ }
+]

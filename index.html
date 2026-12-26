@@ -38,19 +38,34 @@
   "priceRange": "€€"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "So läuft IT-Hilfe bei Laukart IT ab",
+  "description": "Ein Beispiel in 38 Sekunden: Outlook fragt immer wieder nach dem Passwort. Von der Anfrage über den Termin und die Hilfe per Fernzugriff bis zur Rechnung.",
+  "thumbnailUrl": "https://laukart-it.de/video/ablauf-poster.jpg",
+  "contentUrl": "https://laukart-it.de/video/ablauf.mp4",
+  "uploadDate": "2026-12-26T12:00:00+01:00",
+  "duration": "PT38S",
+  "inLanguage": "de"
+}
+</script>
 <link rel="canonical" href="https://laukart-it.de/">
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preload" href="/fonts/reddit-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#leistungen">Zu den Leistungen</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Laukart IT, Seitenanfang"><img src="img/laukart-it-logo.png" width="171" height="40" alt="Laukart IT"></a>
+    <a class="brand" href="#top" aria-label="Laukart IT, Seitenanfang"><img src="/img/laukart-it-logo.png" width="171" height="40" alt="Laukart IT"></a>
     <nav aria-label="Hauptnavigation">
       <a href="#leistungen">Leistungen</a>
       <a href="#preis">Preis</a>
-      <a href="ueber-mich.html">Über mich</a>
+      <a href="/ueber-mich.html">Über mich</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
   </div>
@@ -58,27 +73,65 @@
 
 <main id="top">
   <div class="on-navy"><div class="wrap hero">
-    <h1>Wenn Rechner, WLAN oder E-Mail nicht tun, was sie sollen.</h1>
-    <p class="lead">David Laukart, IT-Support in March bei Freiburg. Per Fernwartung oder bei Ihnen vor Ort, zu 90 € pro Stunde.</p>
-    <div class="actions">
-      <a class="btn" href="mailto:david@laukart-it.de">E-Mail schreiben</a>
-      <a class="tel" href="tel:+4976659678257">07665 9678257</a>
+    <div>
+      <h1>Wenn Rechner, WLAN oder <span class="ganz">E-Mail</span> nicht tun, was sie sollen.</h1>
+      <p class="lead">David Laukart, IT-Support in March bei Freiburg. Per Fernwartung oder bei Ihnen vor Ort, zu 90 € pro Stunde.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:david@laukart-it.de">E-Mail schreiben</a>
+        <a class="tel" href="tel:+4976659678257">07665 9678257</a>
+      </div>
     </div>
+    <div class="notch"><img src="/img/david-laukart.jpg" width="720" height="720" alt="David Laukart, Porträt" fetchpriority="high"></div>
   </div></div>
+
+  <section id="ablauf" class="ablauf">
+    <div class="wrap">
+      <h2>So läuft es ab</h2>
+      <p class="intro">Ein Beispiel in 38 Sekunden, ohne Ton: Outlook fragt immer wieder nach dem Passwort.</p>
+      <div class="film">
+        <div class="player">
+          <video id="film" src="/video/ablauf.mp4" poster="/video/ablauf-poster.jpg" width="1920" height="1080" preload="none" playsinline muted controls aria-label="Film: So läuft IT-Hilfe bei Laukart IT ab. Der Inhalt steht als Text in den Kapiteln."></video>
+          <button class="play" id="film-start" type="button" hidden><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z"/></svg>Film abspielen</button>
+          <p class="film-fehler" id="film-fehler" role="alert" hidden><span>Der Film lässt sich hier nicht abspielen. <a href="/video/ablauf.mp4">Filmdatei direkt öffnen</a></span></p>
+        </div>
+        <ul class="kapitel" aria-label="Kapitel des Films">
+          <li><a href="/video/ablauf.mp4#t=0" data-start="0"><strong>Problem</strong><span>Das Postfach läuft in Outlook nicht mehr.</span></a></li>
+          <li><a href="/video/ablauf.mp4#t=6.8" data-start="6.8"><strong>Anfrage</strong><span>Schreiben Sie mir kurz per E-Mail oder rufen Sie an, was nicht funktioniert und auf welchem Gerät.</span></a></li>
+          <li><a href="/video/ablauf.mp4#t=12.4" data-start="12.4"><strong>Termin</strong><span>Ich melde mich mit einem Terminvorschlag.</span></a></li>
+          <li><a href="/video/ablauf.mp4#t=17.2" data-start="17.2"><strong>Hilfe</strong><span>Ich helfe per Fernzugriff oder bei Ihnen vor Ort und erkläre, wie Sie den Fehler beim nächsten Mal selbst beheben.</span></a></li>
+          <li><a href="/video/ablauf.mp4#t=28.4" data-start="28.4"><strong>Rechnung</strong><span>Darauf steht, was ich gemacht habe.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section id="leistungen">
     <div class="wrap">
       <h2>Wobei ich helfe</h2>
       <p class="intro">Das sind die Aufgaben, die bei mir am häufigsten anfallen. Steht Ihr Problem nicht dabei, fragen Sie einfach kurz an.</p>
-      <ul class="services">
-        <li>
+      <div class="wege">
+        <div>
+          <svg viewBox="21 8 294 180" aria-hidden="true">
+            <rect x="48" y="12" width="240" height="152" rx="8" fill="#0f2a44"/><rect x="56" y="20" width="224" height="136" rx="3" fill="#edf2f6"/>
+            <path d="M32 164h272l10 12a4 4 0 0 1-4 6H26a4 4 0 0 1-4-6z" fill="#c5d3e0"/>
+            <path d="M138 58v44l11-10 9 19 9-4-9-19h15z" fill="#0f2a44"/><rect x="176" y="98" width="62" height="26" rx="3" fill="#2dd4bf"/>
+            <text x="207" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f2a44">David</text>
+          </svg>
           <h3>Fernwartung</h3>
           <p>Internet- und WLAN-Probleme, doppelte Virenscanner, fehlende Treiber. Ich analysiere per Fernzugriff, behebe den Fehler und erkläre, wie Sie ihn beim nächsten Mal selbst beheben.</p>
-        </li>
-        <li>
+        </div>
+        <div>
+          <svg viewBox="21 8 294 180" aria-hidden="true">
+            <path d="M22 182h292" stroke="#c5d3e0" stroke-width="6"/>
+            <path d="M168 14 62 88v94h212V88z" fill="#0f2a44"/>
+            <rect x="96" y="108" width="40" height="40" fill="#edf2f6"/><rect x="148" y="108" width="40" height="74" fill="#edf2f6"/>
+            <rect x="200" y="108" width="40" height="40" fill="#2dd4bf"/><circle cx="180" cy="146" r="3" fill="#0f2a44"/>
+          </svg>
           <h3>Vor-Ort-Service</h3>
           <p>Einrichtung und Erklärung bei Ihnen zu Hause oder im Büro: Passwortmanager, Konten und Portale registrieren, Fragen zu Rechner und Smartphone.</p>
-        </li>
+        </div>
+      </div>
+      <ul class="themen">
         <li>
           <h3>PC-Reparatur und Neueinrichtung</h3>
           <p>Fehlersuche an der Hardware, Datenrettung, Einrichtung eines neuen Rechners mit Office und Microsoft 365, Übernahme der Daten von alten Platten, RAID-Konfiguration.</p>
@@ -101,59 +154,58 @@
 
   <section id="preis" class="on-navy">
     <div class="wrap price">
-      <p class="figure">90 €<small>pro Stunde, Festpreis</small></p>
       <div>
-        <p>Der Stundensatz ist ein Festpreis. Zu jedem Einsatz bekommen Sie eine Rechnung, auf der steht, was ich gemacht habe.</p>
-        <p>Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus. Der Preis ist deshalb zugleich der Endpreis.</p>
+        <p class="figure">90 €</p>
+        <h2>pro Stunde, Festpreis</h2>
+        <p class="text">Der Stundensatz ist ein Festpreis. Zu jedem Einsatz bekommen Sie eine Rechnung, auf der steht, was ich gemacht habe.</p>
+        <p class="text">Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus. Der Preis ist deshalb zugleich der Endpreis.</p>
       </div>
+      <figure class="rechnung">
+        <figcaption>Rechnung <span>Beispiel</span></figcaption>
+        <ul>
+          <li>App-Passwort eingerichtet</li>
+          <li>Outlook neu angemeldet</li>
+          <li>Vorgehen erklärt</li>
+        </ul>
+        <dl>
+          <div><dt>1 Stunde</dt><dd>90 €</dd></div>
+          <div><dt>Umsatzsteuer (§ 19 UStG)</dt><dd>keine</dd></div>
+          <div class="summe"><dt>Endpreis</dt><dd>90 €</dd></div>
+        </dl>
+      </figure>
     </div>
   </section>
 
   <section id="ueber-mich">
-    <div class="wrap about-teaser">
-      <img class="portrait" src="img/david-laukart.jpg" width="720" height="720" alt="David Laukart, Porträt" loading="lazy">
+    <div class="wrap ueber">
       <div>
         <h2>Über mich</h2>
-        <p class="text">Ich bin David Laukart. Hauptberuflich leite ich ein IT-Operations-Team, Laukart IT betreibe ich nebenberuflich seit 2019. Meine Leidenschaft ist es, Menschen bei Computerthemen zu helfen.</p>
+        <p class="gross">Ich bin David Laukart. Hauptberuflich leite ich ein IT-Operations-Team, Laukart IT betreibe ich nebenberuflich seit 2019. Meine Leidenschaft ist es, Menschen bei Computerthemen zu helfen.</p>
         <p class="text">Termine stimmen wir ab, weil mein Hauptberuf Vorrang hat.</p>
-        <p><a class="btn" href="ueber-mich.html">Werdegang und Zertifikate</a></p>
-        <p class="text"><a href="https://www.linkedin.com/in/david-laukart" rel="noopener">David Laukart auf LinkedIn</a></p>
+        <div class="links">
+          <a class="btn" href="/ueber-mich.html">Werdegang und Zertifikate</a>
+          <a href="https://www.linkedin.com/in/david-laukart" rel="noopener">David Laukart auf LinkedIn</a>
+        </div>
       </div>
-    </div>
-  </section>
-
-
-  <section id="ablauf">
-    <div class="wrap">
-      <h2>So läuft es ab</h2>
-      <p class="intro">In drei Schritten zur Hilfe.</p>
-      <ul class="services">
-        <li>
-          <h3>1. Anfrage</h3>
-          <p>Schreiben Sie mir kurz per E-Mail oder rufen Sie an, was nicht funktioniert und auf welchem Gerät.</p>
-        </li>
-        <li>
-          <h3>2. Termin</h3>
-          <p>Wir stimmen einen Termin ab. Ich melde mich mit einem Terminvorschlag.</p>
-        </li>
-        <li>
-          <h3>3. Hilfe</h3>
-          <p>Ich helfe per Fernzugriff oder bei Ihnen vor Ort und erkläre, wie Sie den Fehler beim nächsten Mal selbst beheben.</p>
-        </li>
-      </ul>
+      <dl class="stationen">
+        <div><dt>seit 2025</dt><dd>Teamleiter IT-Operations</dd></div>
+        <div><dt>2021 bis 2024</dt><dd>Teamleiter IT-Support Hardware-Service an einem Universitätsklinikum</dd></div>
+        <div><dt>2016 bis 2020</dt><dd>Kundensupport, dann Teamleiter IT und Standortleiter in einem IT-Systemhaus in Freiburg</dd></div>
+        <div><dt>Zertifikate</dt><dd>ITIL 4 Foundation, Microsoft 365 Teams Administrator, tenfold, Sophos</dd></div>
+      </dl>
     </div>
   </section>
 
   <section id="kontakt" class="contact">
     <div class="wrap">
       <h2>Schreiben oder anrufen</h2>
-      <dl>
-        <dt>E-Mail</dt><dd><a href="mailto:david@laukart-it.de">david@laukart-it.de</a></dd>
-        <dt>Telefon</dt><dd><a href="tel:+4976659678257">07665 9678257</a></dd>
-        <dt>Anschrift</dt><dd>Zum Scheibenbuck 2, 79232 March</dd>
-      </dl>
       <p class="intro">Schreiben Sie kurz, was nicht funktioniert und auf welchem Gerät. Ich melde mich mit einem Terminvorschlag.</p>
+      <p class="direkt">
+        <a href="tel:+4976659678257">07665 9678257</a>
+        <a href="mailto:david@laukart-it.de">david@laukart-it.de</a>
+      </p>
       <a class="btn" href="mailto:david@laukart-it.de?subject=Anfrage%20IT-Hilfe">Anfrage per E-Mail</a>
+      <p class="anschrift">Zum Scheibenbuck 2, 79232 March</p>
     </div>
   </section>
 </main>
@@ -161,7 +213,7 @@
 <footer class="site">
   <div class="wrap">
     <span>© Laukart IT · David Laukart</span>
-    <span><a href="ueber-mich.html">Über mich</a> · <a href="https://www.linkedin.com/in/david-laukart" rel="noopener">LinkedIn</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+    <span><a href="/ueber-mich.html">Über mich</a> · <a href="https://www.linkedin.com/in/david-laukart" rel="noopener">LinkedIn</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
   </div>
 </footer>
 </body>
